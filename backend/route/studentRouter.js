@@ -23,7 +23,6 @@ const router = express.Router();
 // REGISTER student
 router.post(
     "/register",
-    upload.single("file"),
     registerStudent
 );
 
