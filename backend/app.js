@@ -4,7 +4,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 
 import errorHandler from "./middleware/errorHandler.js";
-import studentRouter from "./route/studentRoutes.js";
+import studentRouter from "./routes/studentRoutes.js";
 import aiRouter from "./routes/aiRoutes.js";
 
 const app = express();
@@ -42,11 +42,11 @@ app.get("/api/student", (req, res) => {
         message: "Student API routes are working"
     });
 });
-// Health check API
 app.get("/health", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "Server is running successfully"
+        message: "Backend is running successfully",
+        status: "OK"
     });
 });
 
