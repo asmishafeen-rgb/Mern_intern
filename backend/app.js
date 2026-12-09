@@ -27,13 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 // Cookie parser
 app.use(cookieParser());
 
-// Health check API
-app.get("/health", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Server is running successfully"
-    });
-});
+
 
 // Student API routes
 app.use("/api/students", studentRouter);
@@ -46,6 +40,13 @@ app.get("/api/student", (req, res) => {
     res.status(200).json({
         success: true,
         message: "Student API routes are working"
+    });
+});
+// Health check API
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Server is running successfully"
     });
 });
 
