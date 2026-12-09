@@ -4,8 +4,8 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 
 import errorHandler from "./middleware/errorHandler.js";
-import studentRouter from "./routes/studentRoutes.js";
-import aiRouter from "./routes/aiRoutes.js";
+import studentRouter from "./route/studentRouter.js";
+import aiRouter from "./route/aiRouter.js";
 
 const app = express();
 
