@@ -1,23 +1,56 @@
-import express from "express";  // FOR ROUTING PURPOSE 
-import helmet from "helmet" ;   // FOR SECURITY PURPOSE
+import express from "express";
+import helmet from "helmet";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+
 import errorHandler from "./middleware/errorHandler.js";
+import studentRouter from "./route/studentRoutes.js";
+import aiRouter from "./routes/aiRoutes.js";
 
-const app=express();
+const app = express();
 
-app.use(express.json());  // read json data from request body
-app.use(helmet());  
+// Security middleware
+app.use(helmet());
 
-
-//simple api route
-
-app.get("/api/student",(req,res)=>{
-    res.json({
-        "message":"student api routes"
+// CORS configuration
+app.use(
+    cors({
+        origin: ["http://localhost:5173", "http://localhost:5174"],
+        credentials: true
     })
-})
+);
 
-app.get("/api/test",(req,res,next)=>{
-    next(new Error("demo error") )
-})
+// Body parsing middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Cookie parser
+app.use(cookieParser());
+
+// Health check API
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Server is running successfully"
+    });
+});
+
+// Student API routes
+app.use("/api/students", studentRouter);
+
+// AI API routes
+app.use("/api/ai", aiRouter);
+
+// Student API test route
+app.get("/api/student", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Student API routes are working"
+    });
+});
+
+// Error handling middleware
 app.use(errorHandler);
+
+// Export application
 export default app;

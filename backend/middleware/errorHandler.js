@@ -1,10 +1,13 @@
-const errorHandler = (error,req,res,next) => {
-  console.log(error.message);
-  const statusCode = error.message || 500;
-  res.status(statusCode).json({
-    "message": error.message || "Internet server error",
-    "success": false
-  })
-}
+const errorHandler = (error, req, res, next) => {
 
-export default errorHandler
+    console.log(error.message);
+
+    const statusCode = error.statusCode || 500;
+
+    res.status(statusCode).json({
+        message: error.message || "Internal Server Error",
+        success: false
+    });
+};
+
+export default errorHandler;
