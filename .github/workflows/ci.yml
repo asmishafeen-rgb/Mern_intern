@@ -17,7 +17,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: client
+        working-directory: frontend
 
     steps:
       - name: Checkout code
@@ -76,10 +76,6 @@ jobs:
 
     needs: backend-test
 
-    defaults:
-      run:
-        shell: bash
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -92,16 +88,18 @@ jobs:
       - name: Install Snyk
         run: npm install -g snyk
 
+      # Frontend Security Scan
       - name: Install frontend dependencies
-        working-directory: client
+        working-directory: frontend
         run: npm ci
 
       - name: Scan frontend
-        working-directory: client
+        working-directory: frontend
         run: snyk test --severity-threshold=high
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
+      # Backend Security Scan
       - name: Install backend dependencies
         working-directory: backend
         run: npm ci
